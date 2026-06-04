@@ -1,0 +1,47 @@
+version: '3.8'
+
+services:
+  application1:
+    build:
+      context: ./app1
+      dockerfile: Dockerfile
+    container_name: application1
+    ports:
+      - "8081:8081"
+    environment:
+      - JAVA_OPTS=-Xmx256m
+    networks:
+      - app-network
+    restart: unless-stopped
+
+  application2:
+    build:
+      context: ./app2
+      dockerfile: Dockerfile
+    container_name: application2
+    ports:
+      - "8082:8082"
+    environment:
+      - JAVA_OPTS=-Xmx256m
+    networks:
+      - app-network
+    restart: unless-stopped
+
+  nginx:
+    image: nginx:latest
+    container_name: nginx-reverse-proxy
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./logs:/var/log/nginx:rw
+    depends_on:
+      - application1
+      - application2
+    networks:
+      - app-network
+    restart: unless-stopped
+
+networks:
+  app-network:
+    driver: bridge
