@@ -11,7 +11,8 @@ services:
     environment:
       - JAVA_OPTS=-Xmx256m
     networks:
-      - app-network
+      app-network:
+        ipv4_address: 172.25.0.4
     restart: unless-stopped
 
   application2:
@@ -24,7 +25,8 @@ services:
     environment:
       - JAVA_OPTS=-Xmx256m
     networks:
-      - app-network
+      app-network:
+        ipv4_address: 172.25.0.5
     restart: unless-stopped
 
   nginx-proxy:
