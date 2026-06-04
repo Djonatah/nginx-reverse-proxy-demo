@@ -37,7 +37,8 @@ services:
       - application1
       - application2
     networks:
-      - app-network
+      app-network:
+        ipv4_address: 172.25.0.3
     restart: unless-stopped
 
   nginx-firewall:
@@ -51,9 +52,13 @@ services:
     depends_on:
       - nginx-proxy
     networks:
-      - app-network
+      app-network:
+        ipv4_address: 172.25.0.2
     restart: unless-stopped
 
 networks:
   app-network:
     driver: bridge
+    ipam:
+      config:
+        - subnet: 172.25.0.0/16
