@@ -27,17 +27,29 @@ services:
       - app-network
     restart: unless-stopped
 
-  nginx:
+  nginx-proxy:
     image: nginx:latest
-    container_name: nginx-reverse-proxy
-    ports:
-      - "80:80"
+    container_name: nginx-proxy
     volumes:
-      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
-      - ./logs:/var/log/nginx:rw
+      - ./nginx-proxy.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./logs/proxy:/var/log/nginx:rw
     depends_on:
       - application1
       - application2
+    networks:
+      - app-network
+    restart: unless-stopped
+
+  nginx-firewall:
+    image: nginx:latest
+    container_name: nginx-firewall
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx-firewall.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./logs/firewall:/var/log/nginx:rw
+    depends_on:
+      - nginx-proxy
     networks:
       - app-network
     restart: unless-stopped
