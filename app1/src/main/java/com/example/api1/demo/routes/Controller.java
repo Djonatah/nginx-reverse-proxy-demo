@@ -15,10 +15,14 @@ public class Controller{
         String clientIp = request.getRemoteAddr();
         String forwardedIp = request.getHeader("X-Forwarded-For");
         return """
-            Application 1 is running 
-            Client IP: %s
-            Forwarded IP: %s
-            %s
+        <html>
+            <body>
+                <h1>Default home (app1)</h1>
+                <p>Client IP: %s</p>
+                <p>Forwarded IP: %s</p>
+                <p>%s</p>
+            </body>
+        </html>
             """.formatted(clientIp, forwardedIp, name != null ? "Name: " + name : "");
     }
 }
